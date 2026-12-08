@@ -1,0 +1,500 @@
+﻿<Window x:Class="ShoeStoreWpf.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="ShoeStore — Автоматизация учёта товаров в магазине обуви"
+        Height="760" Width="1220" MinHeight="620" MinWidth="980"
+        WindowStartupLocation="CenterScreen"
+        Background="#14161F">
+
+    <Window.Resources>
+        <SolidColorBrush x:Key="BgDark" Color="#14161F"/>
+        <SolidColorBrush x:Key="PanelDark" Color="#1D202C"/>
+        <SolidColorBrush x:Key="CardDark" Color="#252938"/>
+        <SolidColorBrush x:Key="BorderSubtle" Color="#343A4E"/>
+        <SolidColorBrush x:Key="AccentPrimary" Color="#4F7CFF"/>
+        <SolidColorBrush x:Key="AccentHover" Color="#658DFF"/>
+        <SolidColorBrush x:Key="AccentSuccess" Color="#2EA043"/>
+        <SolidColorBrush x:Key="TextMain" Color="#F3F4F8"/>
+        <SolidColorBrush x:Key="TextMuted" Color="#9AA2B8"/>
+
+        <Style TargetType="TextBlock">
+            <Setter Property="Foreground" Value="{StaticResource TextMain}"/>
+            <Setter Property="FontFamily" Value="Segoe UI"/>
+        </Style>
+
+        <Style TargetType="Label">
+            <Setter Property="Foreground" Value="{StaticResource TextMuted}"/>
+            <Setter Property="FontFamily" Value="Segoe UI"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="Padding" Value="0,0,0,4"/>
+        </Style>
+
+        <Style TargetType="TextBox">
+            <Setter Property="Background" Value="#181B26"/>
+            <Setter Property="Foreground" Value="{StaticResource TextMain}"/>
+            <Setter Property="CaretBrush" Value="{StaticResource TextMain}"/>
+            <Setter Property="BorderBrush" Value="{StaticResource BorderSubtle}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="8,6"/>
+            <Setter Property="FontSize" Value="13"/>
+        </Style>
+
+        <Style TargetType="ComboBox">
+            <Setter Property="Background" Value="#181B26"/>
+            <Setter Property="Foreground" Value="#14161F"/>
+            <Setter Property="BorderBrush" Value="{StaticResource BorderSubtle}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="6,5"/>
+            <Setter Property="FontSize" Value="13"/>
+        </Style>
+
+        <Style TargetType="DatePicker">
+            <Setter Property="Background" Value="#181B26"/>
+            <Setter Property="Foreground" Value="#14161F"/>
+            <Setter Property="BorderBrush" Value="{StaticResource BorderSubtle}"/>
+            <Setter Property="Padding" Value="4"/>
+            <Setter Property="FontSize" Value="13"/>
+        </Style>
+
+        <Style x:Key="PrimaryButton" TargetType="Button">
+            <Setter Property="Background" Value="{StaticResource AccentPrimary}"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="Padding" Value="14,8"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}"
+                                CornerRadius="6"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Background" Value="{StaticResource AccentHover}"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter Property="Opacity" Value="0.5"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="SecondaryButton" TargetType="Button" BasedOn="{StaticResource PrimaryButton}">
+            <Setter Property="Background" Value="#2D3346"/>
+        </Style>
+
+        <Style x:Key="NavButton" TargetType="Button">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="{StaticResource TextMuted}"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="FontWeight" Value="Medium"/>
+            <Setter Property="Padding" Value="16,12"/>
+            <Setter Property="HorizontalContentAlignment" Value="Left"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}"
+                                CornerRadius="8"
+                                Margin="8,3"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Left" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Background" Value="#252938"/>
+                                <Setter Property="Foreground" Value="{StaticResource TextMain}"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style TargetType="DataGrid">
+            <Setter Property="Background" Value="{StaticResource PanelDark}"/>
+            <Setter Property="Foreground" Value="#14161F"/>
+            <Setter Property="BorderBrush" Value="{StaticResource BorderSubtle}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="RowBackground" Value="#222634"/>
+            <Setter Property="AlternatingRowBackground" Value="#1B1E2A"/>
+            <Setter Property="GridLinesVisibility" Value="Horizontal"/>
+            <Setter Property="HorizontalGridLinesBrush" Value="#2F3548"/>
+            <Setter Property="HeadersVisibility" Value="Column"/>
+            <Setter Property="AutoGenerateColumns" Value="False"/>
+            <Setter Property="IsReadOnly" Value="True"/>
+            <Setter Property="FontSize" Value="13"/>
+        </Style>
+
+        <Style TargetType="DataGridColumnHeader">
+            <Setter Property="Background" Value="#2B3042"/>
+            <Setter Property="Foreground" Value="{StaticResource TextMain}"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Padding" Value="10,8"/>
+            <Setter Property="BorderBrush" Value="#3A4056"/>
+            <Setter Property="BorderThickness" Value="0,0,1,1"/>
+        </Style>
+
+        <Style TargetType="DataGridCell">
+            <Setter Property="Foreground" Value="{StaticResource TextMain}"/>
+            <Setter Property="Padding" Value="10,7"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Style.Triggers>
+                <Trigger Property="IsSelected" Value="True">
+                    <Setter Property="Background" Value="#3958B8"/>
+                    <Setter Property="Foreground" Value="White"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+    </Window.Resources>
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="240"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- Боковая навигация -->
+        <Border Grid.Column="0" Background="{StaticResource PanelDark}" BorderBrush="{StaticResource BorderSubtle}" BorderThickness="0,0,1,0">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <StackPanel Grid.Row="0" Margin="16,20,16,16">
+                    <TextBlock Text="SHOE STORE" FontSize="20" FontWeight="Bold" Foreground="#7A9CFF"/>
+                    <TextBlock Text="Система учёта обуви" FontSize="12" Foreground="{StaticResource TextMuted}" Margin="0,2,0,0"/>
+                </StackPanel>
+
+                <StackPanel Grid.Row="1">
+                    <Button x:Name="BtnNavCatalog" Content="Каталог и остатки" Style="{StaticResource NavButton}" Click="NavButton_Click"/>
+                    <Button x:Name="BtnNavOperations" Content="Поступление и продажи" Style="{StaticResource NavButton}" Click="NavButton_Click"/>
+                    <Button x:Name="BtnNavSql" Content="Аналитика и SQL" Style="{StaticResource NavButton}" Click="NavButton_Click"/>
+                    <Button x:Name="BtnNavDictionaries" Content="Справочники" Style="{StaticResource NavButton}" Click="NavButton_Click"/>
+                </StackPanel>
+
+                <Border Grid.Row="2" Background="#181B26" CornerRadius="8" Margin="12" Padding="10">
+                    <StackPanel>
+                        <TextBlock Text="База данных (MS Access)" FontSize="11" FontWeight="SemiBold" Foreground="{StaticResource TextMuted}"/>
+                        <TextBlock x:Name="TxtDbStatus" Text="ShoeShop.accdb" FontSize="11" Margin="0,3,0,8" TextWrapping="Wrap"/>
+                        <Button Content="Выбрать БД..." Style="{StaticResource SecondaryButton}" Padding="8,5" FontSize="12" Click="BtnSelectDatabase_Click"/>
+                    </StackPanel>
+                </Border>
+            </Grid>
+        </Border>
+
+        <!-- Основная рабочая область -->
+        <Grid Grid.Column="1" Margin="18">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <!-- Заголовок текущего раздела -->
+            <Border Grid.Row="0" Background="{StaticResource PanelDark}" CornerRadius="8" Padding="16,12" Margin="0,0,0,14"
+                    BorderBrush="{StaticResource BorderSubtle}" BorderThickness="1">
+                <DockPanel>
+                    <TextBlock x:Name="TxtSectionTitle" Text="Каталог и остатки" FontSize="18" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                    <Button Content="Обновить данные" Style="{StaticResource SecondaryButton}" DockPanel.Dock="Right" HorizontalAlignment="Right" Click="BtnRefreshAll_Click"/>
+                </DockPanel>
+            </Border>
+
+            <!-- ВКЛАДКА 1: Каталог и остатки -->
+            <Grid x:Name="PanelCatalog" Grid.Row="1" Visibility="Visible">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <!-- Фильтры -->
+                <Border Grid.Row="0" Background="{StaticResource PanelDark}" CornerRadius="8" Padding="14" Margin="0,0,0,12"
+                        BorderBrush="{StaticResource BorderSubtle}" BorderThickness="1">
+                    <WrapPanel VerticalAlignment="Center">
+                        <StackPanel Width="220" Margin="0,0,12,6">
+                            <Label Content="Поиск (модель, бренд, артикул)"/>
+                            <TextBox x:Name="TxtSearch" TextChanged="Filter_Changed"/>
+                        </StackPanel>
+                        <StackPanel Width="170" Margin="0,0,12,6">
+                            <Label Content="Бренд"/>
+                            <ComboBox x:Name="CmbFilterBrand" DisplayMemberPath="Name" SelectedValuePath="Id" SelectionChanged="Filter_Changed"/>
+                        </StackPanel>
+                        <StackPanel Width="170" Margin="0,0,12,6">
+                            <Label Content="Категория"/>
+                            <ComboBox x:Name="CmbFilterCategory" DisplayMemberPath="Name" SelectedValuePath="Id" SelectionChanged="Filter_Changed"/>
+                        </StackPanel>
+                        <StackPanel Width="140" Margin="0,0,12,6">
+                            <Label Content="Пол"/>
+                            <ComboBox x:Name="CmbFilterGender" SelectionChanged="Filter_Changed">
+                                <ComboBoxItem Content="Все" IsSelected="True"/>
+                                <ComboBoxItem Content="Мужской"/>
+                                <ComboBoxItem Content="Женский"/>
+                                <ComboBoxItem Content="Унисекс"/>
+                            </ComboBox>
+                        </StackPanel>
+                        <Button Content="Сбросить" Style="{StaticResource SecondaryButton}" VerticalAlignment="Bottom" Margin="0,0,0,6" Click="BtnResetFilters_Click"/>
+                    </WrapPanel>
+                </Border>
+
+                <!-- Таблица каталога -->
+                <DataGrid x:Name="GridCatalog" Grid.Row="1" Margin="0,0,0,12">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="ID" Binding="{Binding SizeItemID}" Width="55"/>
+                        <DataGridTextColumn Header="Артикул" Binding="{Binding SkuCode}" Width="125"/>
+                        <DataGridTextColumn Header="Бренд" Binding="{Binding BrandName}" Width="125"/>
+                        <DataGridTextColumn Header="Модель" Binding="{Binding ModelName}" Width="*"/>
+                        <DataGridTextColumn Header="Категория" Binding="{Binding CategoryName}" Width="125"/>
+                        <DataGridTextColumn Header="Сезон" Binding="{Binding Season}" Width="105"/>
+                        <DataGridTextColumn Header="Пол" Binding="{Binding Gender}" Width="95"/>
+                        <DataGridTextColumn Header="Размер" Binding="{Binding SizeValue}" Width="75"/>
+                        <DataGridTextColumn Header="Остаток" Binding="{Binding StockQuantity}" Width="80"/>
+                        <DataGridTextColumn Header="Цена, ₽" Binding="{Binding BasePrice, StringFormat=N2}" Width="95"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+
+                <!-- Действия с выбранной строкой каталога -->
+                <DockPanel Grid.Row="1" VerticalAlignment="Bottom" Margin="0,0,0,12" LastChildFill="False">
+                    <Button Content="Удалить выбранную строку" Style="{StaticResource SecondaryButton}" DockPanel.Dock="Right" Click="BtnDeleteSelectedItem_Click"/>
+                </DockPanel>
+
+                <!-- Форма добавления новой модели и размера -->
+                <Border Grid.Row="2" Background="{StaticResource PanelDark}" CornerRadius="8" Padding="14"
+                        BorderBrush="{StaticResource BorderSubtle}" BorderThickness="1">
+                    <StackPanel>
+                        <TextBlock Text="Добавить модель и размерную позицию" FontSize="14" FontWeight="SemiBold" Margin="0,0,0,10"/>
+                        <WrapPanel>
+                            <StackPanel Width="180" Margin="0,0,10,8">
+                                <Label Content="Название модели"/>
+                                <TextBox x:Name="TxtNewModelName"/>
+                            </StackPanel>
+                            <StackPanel Width="150" Margin="0,0,10,8">
+                                <Label Content="Бренд"/>
+                                <ComboBox x:Name="CmbNewBrand" DisplayMemberPath="Name" SelectedValuePath="Id"/>
+                            </StackPanel>
+                            <StackPanel Width="150" Margin="0,0,10,8">
+                                <Label Content="Категория"/>
+                                <ComboBox x:Name="CmbNewCategory" DisplayMemberPath="Name" SelectedValuePath="Id"/>
+                            </StackPanel>
+                            <StackPanel Width="120" Margin="0,0,10,8">
+                                <Label Content="Пол"/>
+                                <ComboBox x:Name="CmbNewGender" SelectedIndex="2">
+                                    <ComboBoxItem Content="Мужской"/>
+                                    <ComboBoxItem Content="Женский"/>
+                                    <ComboBoxItem Content="Унисекс"/>
+                                </ComboBox>
+                            </StackPanel>
+                            <StackPanel Width="100" Margin="0,0,10,8">
+                                <Label Content="Цена, ₽"/>
+                                <TextBox x:Name="TxtNewBasePrice" Text="7500"/>
+                            </StackPanel>
+                            <StackPanel Width="85" Margin="0,0,10,8">
+                                <Label Content="Размер"/>
+                                <TextBox x:Name="TxtNewSizeValue" Text="42"/>
+                            </StackPanel>
+                            <StackPanel Width="85" Margin="0,0,10,8">
+                                <Label Content="Остаток"/>
+                                <TextBox x:Name="TxtNewStockQty" Text="5"/>
+                            </StackPanel>
+                            <StackPanel Width="130" Margin="0,0,10,8">
+                                <Label Content="Артикул (SKU)"/>
+                                <TextBox x:Name="TxtNewSkuCode" Text="SKU-NEW-42"/>
+                            </StackPanel>
+                            <Button Content="Добавить позицию" Style="{StaticResource PrimaryButton}" VerticalAlignment="Bottom" Margin="0,0,0,8" Click="BtnAddShoeItem_Click"/>
+                        </WrapPanel>
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <!-- ВКЛАДКА 2: Поступление и продажи -->
+            <Grid x:Name="PanelOperations" Grid.Row="1" Visibility="Collapsed">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- Левая карточка: Поступление товара -->
+                <Border Grid.Column="0" Background="{StaticResource PanelDark}" CornerRadius="8" Padding="18" Margin="0,0,8,0"
+                        BorderBrush="{StaticResource BorderSubtle}" BorderThickness="1">
+                    <StackPanel>
+                        <TextBlock Text="Оформление поступления на склад" FontSize="16" FontWeight="SemiBold" Margin="0,0,0,14"/>
+
+                        <Label Content="Поставщик"/>
+                        <ComboBox x:Name="CmbSupplySupplier" DisplayMemberPath="Name" SelectedValuePath="Id" Margin="0,0,0,12"/>
+
+                        <Label Content="Модель и размер (позиция остатков)"/>
+                        <ComboBox x:Name="CmbSupplySizeItem" DisplayMemberPath="Name" SelectedValuePath="Id" Margin="0,0,0,12"/>
+
+                        <Label Content="Дата поступления"/>
+                        <DatePicker x:Name="DpSupplyDate" Margin="0,0,0,12"/>
+
+                        <Grid Margin="0,0,0,16">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="12"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Grid.Column="0">
+                                <Label Content="Количество (пар)"/>
+                                <TextBox x:Name="TxtSupplyQty" Text="5"/>
+                            </StackPanel>
+                            <StackPanel Grid.Column="2">
+                                <Label Content="Закупочная цена, ₽"/>
+                                <TextBox x:Name="TxtSupplyPrice" Text="4500"/>
+                            </StackPanel>
+                        </Grid>
+
+                        <Button Content="Провести поступление" Style="{StaticResource PrimaryButton}" Click="BtnRecordSupply_Click"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- Правая карточка: Продажа или возврат -->
+                <Border Grid.Column="1" Background="{StaticResource PanelDark}" CornerRadius="8" Padding="18" Margin="8,0,0,0"
+                        BorderBrush="{StaticResource BorderSubtle}" BorderThickness="1">
+                    <StackPanel>
+                        <TextBlock Text="Оформление продажи или возврата" FontSize="16" FontWeight="SemiBold" Margin="0,0,0,14"/>
+
+                        <Label Content="Тип операции"/>
+                        <ComboBox x:Name="CmbSaleOperationType" SelectedIndex="0" Margin="0,0,0,12">
+                            <ComboBoxItem Content="Продажа"/>
+                            <ComboBoxItem Content="Возврат"/>
+                        </ComboBox>
+
+                        <Label Content="Модель и размер (позиция остатков)"/>
+                        <ComboBox x:Name="CmbSaleSizeItem" DisplayMemberPath="Name" SelectedValuePath="Id" Margin="0,0,0,12"/>
+
+                        <Grid Margin="0,0,0,12">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="12"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Grid.Column="0">
+                                <Label Content="Дата операции"/>
+                                <DatePicker x:Name="DpSaleDate"/>
+                            </StackPanel>
+                            <StackPanel Grid.Column="2">
+                                <Label Content="Кассир / сотрудник"/>
+                                <TextBox x:Name="TxtSaleCashier" Text="Смирнова Е.А."/>
+                            </StackPanel>
+                        </Grid>
+
+                        <Grid Margin="0,0,0,16">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="12"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Grid.Column="0">
+                                <Label Content="Количество (пар)"/>
+                                <TextBox x:Name="TxtSaleQty" Text="1"/>
+                            </StackPanel>
+                            <StackPanel Grid.Column="2">
+                                <Label Content="Цена за пару, ₽"/>
+                                <TextBox x:Name="TxtSalePrice" Text="7500"/>
+                            </StackPanel>
+                        </Grid>
+
+                        <Button Content="Провести операцию" Style="{StaticResource PrimaryButton}" Click="BtnRecordSale_Click"/>
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <!-- ВКЛАДКА 3: Аналитика и SQL-запросы -->
+            <Grid x:Name="PanelSql" Grid.Row="1" Visibility="Collapsed">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <Border Grid.Row="0" Background="{StaticResource PanelDark}" CornerRadius="8" Padding="14" Margin="0,0,0,10"
+                        BorderBrush="{StaticResource BorderSubtle}" BorderThickness="1">
+                    <DockPanel>
+                        <Button Content="Выполнить запрос" Style="{StaticResource PrimaryButton}" DockPanel.Dock="Right" Margin="12,0,0,0" Click="BtnRunSql_Click"/>
+                        <StackPanel>
+                            <Label Content="Готовый SQL-запрос (или введите свой SELECT ниже)"/>
+                            <ComboBox x:Name="CmbSqlPresets" DisplayMemberPath="Title" SelectionChanged="CmbSqlPresets_SelectionChanged"/>
+                            <TextBlock x:Name="TxtSqlDescription" FontSize="12" Foreground="{StaticResource TextMuted}" Margin="0,6,0,0" TextWrapping="Wrap"/>
+                        </StackPanel>
+                    </DockPanel>
+                </Border>
+
+                <Border Grid.Row="1" Background="{StaticResource PanelDark}" CornerRadius="8" Padding="12" Margin="0,0,0,10"
+                        BorderBrush="{StaticResource BorderSubtle}" BorderThickness="1">
+                    <StackPanel>
+                        <Label Content="Текст SQL-запроса (Access SQL)"/>
+                        <TextBox x:Name="TxtSqlEditor" Height="115" AcceptsReturn="True" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto" FontFamily="Consolas"/>
+                    </StackPanel>
+                </Border>
+
+                <DataGrid x:Name="GridSqlResult" Grid.Row="2" AutoGenerateColumns="True"/>
+            </Grid>
+
+            <!-- ВКЛАДКА 4: Справочники -->
+            <Grid x:Name="PanelDictionaries" Grid.Row="1" Visibility="Collapsed">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- Бренды -->
+                <Border Grid.Column="0" Background="{StaticResource PanelDark}" CornerRadius="8" Padding="16" Margin="0,0,6,0"
+                        BorderBrush="{StaticResource BorderSubtle}" BorderThickness="1">
+                    <StackPanel>
+                        <TextBlock Text="Новый бренд" FontSize="15" FontWeight="SemiBold" Margin="0,0,0,12"/>
+                        <Label Content="Название бренда"/>
+                        <TextBox x:Name="TxtBrandName" Margin="0,0,0,10"/>
+                        <Label Content="Страна"/>
+                        <TextBox x:Name="TxtBrandCountry" Margin="0,0,0,14"/>
+                        <Button Content="Сохранить бренд" Style="{StaticResource PrimaryButton}" Click="BtnAddBrand_Click"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- Категории -->
+                <Border Grid.Column="1" Background="{StaticResource PanelDark}" CornerRadius="8" Padding="16" Margin="6,0,6,0"
+                        BorderBrush="{StaticResource BorderSubtle}" BorderThickness="1">
+                    <StackPanel>
+                        <TextBlock Text="Новая категория" FontSize="15" FontWeight="SemiBold" Margin="0,0,0,12"/>
+                        <Label Content="Название категории"/>
+                        <TextBox x:Name="TxtCategoryName" Margin="0,0,0,10"/>
+                        <Label Content="Сезон"/>
+                        <TextBox x:Name="TxtCategorySeason" Text="Демисезон" Margin="0,0,0,14"/>
+                        <Button Content="Сохранить категорию" Style="{StaticResource PrimaryButton}" Click="BtnAddCategory_Click"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- Поставщики -->
+                <Border Grid.Column="2" Background="{StaticResource PanelDark}" CornerRadius="8" Padding="16" Margin="6,0,0,0"
+                        BorderBrush="{StaticResource BorderSubtle}" BorderThickness="1">
+                    <StackPanel>
+                        <TextBlock Text="Новый поставщик" FontSize="15" FontWeight="SemiBold" Margin="0,0,0,12"/>
+                        <Label Content="Название компании"/>
+                        <TextBox x:Name="TxtSupplierCompany" Margin="0,0,0,10"/>
+                        <Label Content="Телефон"/>
+                        <TextBox x:Name="TxtSupplierPhone" Margin="0,0,0,10"/>
+                        <Label Content="Город"/>
+                        <TextBox x:Name="TxtSupplierCity" Margin="0,0,0,14"/>
+                        <Button Content="Сохранить поставщика" Style="{StaticResource PrimaryButton}" Click="BtnAddSupplier_Click"/>
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <!-- Строка состояния снизу -->
+            <Border Grid.Row="2" Background="{StaticResource PanelDark}" CornerRadius="6" Padding="12,8" Margin="0,12,0,0"
+                    BorderBrush="{StaticResource BorderSubtle}" BorderThickness="1">
+                <TextBlock x:Name="TxtStatusBar" Text="Готово к работе." FontSize="12" Foreground="{StaticResource TextMuted}"/>
+            </Border>
+        </Grid>
+    </Grid>
+</Window>
